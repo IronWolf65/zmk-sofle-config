@@ -16,9 +16,9 @@
 * COL4  D16 gpio0 10 |o 010 o CLK 7 2 1 104 o| gpio1 4  D8    ROW3
 * SW25A D10 gpio0 9  |o 009 o GND o o o 106 o| gpio1 6  D9    ROW4
 *                    -------------------------
-*                                 | | \ gpio1 1
-*                                 | \__ gpio1 2 RST
-*                                 \____ gpio1 7 RDY
+*                                 | | \ gpio1 1 RDY
+*                                 | \__ gpio1 2
+*                                 \____ gpio1 7 RST
 */
 
 #include "sofle.dtsi"
@@ -45,8 +45,8 @@
         status = "okay";
         
         /* GPIO connections */
-        rst-gpios = <&gpio1 2 GPIO_ACTIVE_HIGH>;        /* RST pin */
-        rdy-gpios = <&gpio1 7 GPIO_ACTIVE_HIGH>;        /* RDY pin */
+        rst-gpios = <&gpio1 7 GPIO_ACTIVE_HIGH>;        /* RST pin */
+        rdy-gpios = <&gpio1 1 GPIO_ACTIVE_HIGH>;        /* RDY pin */
 
         enable-power-management;
         idle-sleep;                                     /* also sleep the trackpad while ZMK is idle */

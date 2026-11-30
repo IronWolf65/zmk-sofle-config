@@ -1,17 +1,4 @@
 #-----------------------------------------------------
-if SHIELD_SOFLE_MOD_LEFT
-
-config ZMK_SPLIT_ROLE_CENTRAL
-    default y
-
-config ZMK_STUDIO
-    default y
-
-config ZMK_POINTING_SMOOTH_SCROLLING
-    default y
-
-endif #SHIELD_SOFLE_MOD_LEFT
-#-----------------------------------------------------
 if SHIELD_SOFLE_MOD_RIGHT
 
 config INPUT_TPS43

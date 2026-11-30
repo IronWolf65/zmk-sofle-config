@@ -20,13 +20,17 @@
 ---
 include:
   - board: nice_nano_v2
-    shield: sofle_mod_left nice_oled
+    shield: sofle_dongle
     snippet: studio-rpc-usb-uart
+    artifact-name: sofle_dongle
+
+  - board: nice_nano_v2
+    shield: sofle_mod_left nice_oled
     artifact-name: sofle_mod_left
   - board: nice_nano_v2
     shield: sofle_mod_right nice_oled
     artifact-name: sofle_mod_right
-    
+
   - board: nice_nano_v2
     shield: settings_reset
     artifact-name: settings_reset
