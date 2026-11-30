@@ -1,4 +1,13 @@
 #-----------------------------------------------------
+if SHIELD_SOFLE_MOD_LEFT
+
+choice EC11_TRIGGER_MODE
+    default EC11_TRIGGER_GLOBAL_THREAD
+endchoice
+
+endif #SHIELD_SOFLE_MOD_LEFT
+#-----------------------------------------------------
+
 if SHIELD_SOFLE_MOD_RIGHT
 
 config INPUT_TPS43
@@ -9,11 +18,27 @@ endif #SHIELD_SOFLE_MOD_RIGHT
 
 if SHIELD_SOFLE_MOD_LEFT || SHIELD_SOFLE_MOD_RIGHT
 
+config ZMK_KEYBOARD_NAME
+    default "Sofle choc"
+
+config ZMK_SPLIT
+    default y
+
+config ZMK_DISPLAY
+    default y
+
 config ZMK_POINTING
     default y
 
 config I2C
     default y
+
+if ZMK_RGB_UNDERGLOW
+
+config WS2812_STRIP
+    default y
+
+endif #ZMK_RGB_UNDERGLOW
 
 if ZMK_DISPLAY
 
