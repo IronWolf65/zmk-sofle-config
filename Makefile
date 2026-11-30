@@ -30,7 +30,7 @@ MSG_clean_ru   := 🧹 Очистка содержимого output...
 default: help
 
 .PHONY: preflight
-preflight:
+preflight: ## ✅ Check build.yaml and config/west.yml (no Docker) :: ✅ Проверить build.yaml и config/west.yml (без Docker)
 	@python3 scripts/check_config.py
 
 .PHONY: build
