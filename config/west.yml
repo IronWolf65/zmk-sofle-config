@@ -24,5 +24,8 @@ manifest:
     - name: zmk-auto-bootloader
       remote: ironwolf
       revision: main
+    - name: zmk-oled-brightness
+      remote: mctechnology17
+      revision: main
   self:
     path: config
