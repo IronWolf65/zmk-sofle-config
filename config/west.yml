@@ -7,6 +7,8 @@ manifest:
       url-base: https://github.com/mctechnology17
     - name: geeksville
       url-base: https://github.com/geeksville
+    - name: ironwolf
+      url-base: https://github.com/IronWolf65
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -19,5 +21,8 @@ manifest:
     - name: zmk_driver_azoteq
       remote: geeksville
       revision: master
+    - name: zmk-auto-bootloader
+      remote: ironwolf
+      revision: main
   self:
     path: config

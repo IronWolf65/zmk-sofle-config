@@ -32,5 +32,5 @@ include:
     artifact-name: sofle_mod_right
 
   - board: nice_nano_v2
-    shield: settings_reset
+    shield: settings_reset auto_bootloader
     artifact-name: settings_reset
