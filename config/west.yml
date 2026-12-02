@@ -18,14 +18,14 @@ manifest:
     - name: zmk-nice-oled
       remote: mctechnology17
       revision: main
+    - name: zmk-oled-brightness
+      remote: mctechnology17
+      revision: main
     - name: zmk_driver_azoteq
       remote: geeksville
       revision: master
     - name: zmk-auto-bootloader
       remote: ironwolf
-      revision: main
-    - name: zmk-oled-brightness
-      remote: mctechnology17
       revision: main
   self:
     path: config
