@@ -15,8 +15,28 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from check_config import t
+from messages import localize
 
+
+MESSAGES = {
+    "en": {
+        "image_description": "Select a compatible ZMK Docker image",
+        "image_container": "container variant: build (default) or dev",
+        "image_error": "error: {exc}\n       Set ZMK_IMAGE to an explicit compatible image to continue.",
+        "manifest_unreadable": "cannot read ZMK app/west.yml for revision {revision}: {error}",
+        "no_zephyr_revision": "ZMK app/west.yml does not specify a Zephyr revision",
+        "no_zephyr_version": "cannot determine Zephyr major/minor version from revision {revision!r}",
+    },
+    "ru": {
+        "image_description": "Подобрать совместимый Docker-образ ZMK",
+        "image_container": "вариант контейнера: build (по умолчанию) или dev",
+        "image_error": "ошибка: {exc}\n       Задайте ZMK_IMAGE с явным совместимым образом, чтобы продолжить.",
+        "manifest_unreadable": "не удалось прочитать ZMK app/west.yml для ревизии {revision}: {error}",
+        "no_zephyr_revision": "в ZMK app/west.yml не указана ревизия Zephyr",
+        "no_zephyr_version": "не удалось определить major/minor Zephyr из ревизии {revision!r}",
+    },
+}
+t = localize(MESSAGES)
 
 ROOT = Path(__file__).resolve().parent.parent
 WEST = ROOT / "config" / "west.yml"
