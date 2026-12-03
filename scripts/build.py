@@ -12,7 +12,9 @@ import sys
 from pathlib import Path
 from typing import NoReturn
 
-from check_config import missing, t
+from checks import check_files
+from matrix import expand
+from messages import localize
 
 
 REPO = Path("/workspace/config-repo")
@@ -23,6 +25,47 @@ BUILD_CONFIG = REPO / "build.yaml"
 ZMK = WORKSPACE / "zmk"
 MANIFEST_REPO = WORKSPACE / "manifest"
 ARTIFACT_SUFFIXES = (".uf2", ".hex", ".bin", ".elf", ".map")
+REQUIRED = ("build.yaml", "config/west.yml")
+
+TREE = """\
+├──.github/
+├── boards/shields/xxx
+├── build.yaml
+├── config/
+└── zephyr/"""
+
+MESSAGES = {
+    "en": {
+        "error": "error",
+        "missing_config": (
+            "❌ Keyboard config not found: {missing}\n\n"
+            "Put the ZMK keyboard configuration files next to the project:\n\n"
+            + TREE
+        ),
+        "no_pyyaml": "the ZMK container does not contain Python PyYAML",
+        "no_artifact_dir": "build completed without artifact directory: {path}",
+        "no_artifacts": "no firmware artifacts found in {path}",
+        "artifacts": "Artifacts: {uf2}, {other}",
+    },
+    "ru": {
+        "error": "ошибка",
+        "missing_config": (
+            "❌ Конфиг клавиатуры не найден: {missing}\n\n"
+            "Положите рядом с проектом файлы конфигурации ZMK:\n\n"
+            + TREE
+        ),
+        "no_pyyaml": "в контейнере ZMK нет Python-модуля PyYAML",
+        "no_artifact_dir": "сборка завершилась без каталога артефактов: {path}",
+        "no_artifacts": "в {path} не найдено артефактов прошивки",
+        "artifacts": "Артефакты: {uf2}, {other}",
+    },
+}
+t = localize(MESSAGES)
+
+
+def missing(root: Path) -> list[str]:
+    """Return the required config files that are absent under root."""
+    return [name for name in REQUIRED if not (root / name).is_file()]
 
 
 def fail(message: str) -> NoReturn:
@@ -52,23 +95,14 @@ def load_yaml(path: Path) -> object:
 
 
 def targets() -> list[dict]:
-    data = load_yaml(BUILD_CONFIG)
-    if not isinstance(data, dict) or not isinstance(data.get("include"), list):
-        fail(t("include_list"))
-
-    result = []
-    for index, target in enumerate(data["include"]):
-        if not isinstance(target, dict):
-            fail(t("include_mapping", index=index))
-        if not target.get("board"):
-            fail(t("missing_board", index=index))
-        shield = target.get("shield")
-        if shield is not None and not isinstance(shield, str):
-            fail(t("shield", index=index))
-        result.append(target)
-    if not result:
-        fail(t("empty_include"))
-    return result
+    # build.yaml rules live in checks/check_files.py; report every problem here
+    # instead of keeping a second copy of the same validation.
+    problems = check_files.run(REPO)
+    if problems:
+        for problem in problems:
+            print(f"{t('error')}: {problem}", file=sys.stderr)
+        raise SystemExit(1)
+    return expand(load_yaml(BUILD_CONFIG))
 
 
 def safe_name(value: str) -> str:
@@ -88,16 +122,12 @@ def cmake_args(target: dict) -> list[str]:
     extra = target.get("cmake-args", target.get("cmake_args", []))
     if isinstance(extra, str):
         extra = [extra]
-    if not isinstance(extra, list) or not all(isinstance(item, str) for item in extra):
-        fail(t("cmake_args"))
     args.extend(extra)
     return args
 
 
 def snippet_args(target: dict) -> list[str]:
-    snippet = target.get("snippet", "")
-    if not isinstance(snippet, str):
-        fail(t("snippet"))
+    snippet = target.get("snippet") or ""
     return [arg for name in snippet.split() for arg in ("-S", name)]
 
 

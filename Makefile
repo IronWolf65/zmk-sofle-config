@@ -26,23 +26,23 @@ MSG_shell_en     := 🐚 Starting a shell in the "$(CONTAINER_TYPE)" container..
 MSG_shell_ru     := 🐚 Запуск оболочки в контейнере "$(CONTAINER_TYPE)"...
 MSG_clean_en     := 🧹 Cleaning the output directory...
 MSG_clean_ru     := 🧹 Очистка содержимого output...
-MSG_preflight_en := ✅ Checking build.yaml and config/west.yml...
-MSG_preflight_ru := ✅ Проверка build.yaml и config/west.yml...
+MSG_check_en     := 🔎 Config check:
+MSG_check_ru     := 🔎 Проверка конфигурации:
 
 default: help
 
-.PHONY: preflight
-preflight: ## ✅ Check build.yaml and config/west.yml (no Docker) :: ✅ Проверить build.yaml и config/west.yml (без Docker)
-	@echo '$(call msg,preflight)'
-	@python3 scripts/check_config.py
+.PHONY: check
+check: ## 🔎 Run config checks (no Docker) :: 🔎 Прогнать проверки конфига (без Docker)
+	@echo '$(call msg,check)'
+	@python3 scripts/check.py
 
 .PHONY: build
-build: preflight clean ## 🔨 Build the firmware (make build DEV=1 — in the dev image) :: 🔨 Собрать прошивку (make build DEV=1 — в dev-образе)
+build: check clean ## 🔨 Build the firmware (make build DEV=1 — in the dev image) :: 🔨 Собрать прошивку (make build DEV=1 — в dev-образе)
 	@echo '$(call msg,build)'
 	@ZMK_IMAGE=$(ZMK_IMAGE) $(COMPOSE) run --rm -e UI_LANG=$(UI_LANG) zmk-build
 
 .PHONY: update
-update: preflight ## 🔄 Update west dependencies (make update DEV=1 — in the dev image) :: 🔄 Обновить west-зависимости (make update DEV=1 — в dev-образе)
+update: check ## 🔄 Update west dependencies (make update DEV=1 — in the dev image) :: 🔄 Обновить west-зависимости (make update DEV=1 — в dev-образе)
 	@echo '$(call msg,update)'
 	@ZMK_IMAGE=$(ZMK_IMAGE) $(COMPOSE) run --rm -e UI_LANG=$(UI_LANG) -e ZMK_UPDATE=1 zmk-build
 
